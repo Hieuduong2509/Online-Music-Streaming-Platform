@@ -1,128 +1,166 @@
 # Chillify — Web Music Player
 
-> A full-stack music streaming web application built for seamless playback and library management.
+> A professional, full-stack music streaming platform built for seamless playback and library management.
 
-[![React](https://img.shields.io/badge/Frontend-React%20%2B%20TypeScript-61DAFB?logo=react)](https://react.dev/)
-[![ASP.NET Core](https://img.shields.io/badge/Backend-ASP.NET%20Core-512BD4?logo=dotnet)](https://dotnet.microsoft.com/)
-[![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL-4169E1?logo=postgresql)](https://www.postgresql.org/)
+[![React](https://img.shields.io/badge/React-frontend-61DAFB?logo=react)](https://react.dev/)
+[![ASP.NET Core](https://img.shields.io/badge/ASP.NET%20Core-backend-512BD4?logo=dotnet)](https://dotnet.microsoft.com/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-database-4169E1?logo=postgresql)](https://www.postgresql.org/)
+[![Vite](https://img.shields.io/badge/Vite-build--tool-646CFF?logo=vite)](https://vitejs.dev/)
 
 ---
 
 ## Table of Contents
 
 - [Overview](#overview)
-- [Tech Stack](#tech-stack)
-- [Prerequisites](#prerequisites)
-- [Configuration](#configuration)
-- [Running the Application](#running-the-application)
-- [Default Account](#default-account)
-- [Accessing the App](#accessing-the-app)
-- [Notes](#notes)
+- [System Requirements](#system-requirements)
+- [Project Structure](#project-structure)
+- [Getting Started](#getting-started)
+- [Running the System](#running-the-system)
+- [Features](#features)
+- [Accessing the Platform](#accessing-the-platform)
+- [Port Reference](#port-reference)
+- [Troubleshooting](#troubleshooting)
 
 ---
 
 ## Overview
 
-Chillify is a full-stack music streaming platform that enables users to browse, stream, and manage music from a modern web interface. The system follows a clean separation of concerns — a React-based SPA on the frontend communicates with a RESTful ASP.NET Core backend, backed by a PostgreSQL database that is provisioned automatically on first run.
+Chillify is a production-ready music streaming platform that enables users to browse, stream, and manage their music library with ease. The architecture follows a modern decoupled approach, utilizing an ASP.NET Core REST API for the backend and a React (TypeScript) SPA for the frontend. The system features automatic database provisioning with PostgreSQL, ensuring a smooth setup experience.
 
 ---
 
-## Tech Stack
+## System Requirements
 
-| Layer | Technology |
+| Dependency | Notes |
 |---|---|
-| Frontend | React (TypeScript) + Tailwind CSS |
-| Backend | ASP.NET Core |
-| Database | PostgreSQL |
+| Windows 10 / 11 | PowerShell recommended |
+| [.NET SDK 9.0+](https://dotnet.microsoft.com/download) | Required for the backend API |
+| [Node.js 18+](https://nodejs.org/) | Required for the frontend dashboard |
+| [PostgreSQL 15+](https://www.postgresql.org/) | Database server (default port 5432) |
+| [VS Code](https://code.visualstudio.com/) | Recommended IDE with C# and ESLint extensions |
 
 ---
 
-## Prerequisites
+## Project Structure
 
-Ensure the following are installed and running on your machine before proceeding:
-
-| Tool | Purpose |
-|---|---|
-| [Visual Studio Code](https://code.visualstudio.com/) | Recommended IDE |
-| [.NET SDK 9.0+](https://dotnet.microsoft.com/download) | Backend runtime |
-| [Node.js & npm](https://nodejs.org/) | Frontend tooling |
-| [pgAdmin](https://www.pgadmin.org/) | PostgreSQL GUI management |
-| PostgreSQL | Database server (must be running on port `5432`) |
+```
+.
+├── source/                         # Core source code
+│   ├── backend/                    # .NET Solution Root
+│   │   ├── Chillify.sln            # Main solution file
+│   │   ├── api/                    # REST API Layer (Port 5088)
+│   │   ├── application/            # Business Logic Layer
+│   │   └── infrastructure/         # Data Access & External Services
+│   └── frontend/                   # React Frontend (Port 5173)
+│       ├── src/                    # Component & State logic
+│       ├── public/                 # Static assets
+│       └── package.json            # Frontend dependencies
+├── .gitlab-ci.yml                  # CI/CD Pipeline configuration
+└── README.md                       # Project documentation
+```
 
 ---
 
-## Configuration
+## Getting Started
 
-Before starting the backend, update the database connection string in **both** of the following files:
+### 1. Clone the Repository
 
-- `api/appsettings.json`
-- `api/appsettings.Development.json`
+```powershell
+git clone <repository-url>
+cd chillify-main
+```
+
+### 2. Database Configuration
+
+Update the connection string in `source/backend/api/appsettings.json` and `appsettings.Development.json` to match your local PostgreSQL setup:
 
 ```json
-{
-  "ConnectionStrings": {
-    "DefaultConnection": "Host=localhost;Port=5432;Database=chillify_db;Username=postgres;Password=your_password"
-  }
+"ConnectionStrings": {
+  "DefaultConnection": "Host=localhost;Port=5432;Database=chillify_db;Username=postgres;Password=your_password"
 }
 ```
 
-Replace `your_password` with your local PostgreSQL password.
+> **Note**: The database will be created automatically on the first run of the backend.
 
-> **Database provisioning:** The database (`chillify_db`) is created automatically on first startup — no manual migration steps are required.
+### 3. Install Dependencies
+
+Install frontend dependencies:
+
+```powershell
+cd source/frontend
+npm install
+```
+
+Restore backend packages:
+
+```powershell
+cd ../backend
+dotnet restore
+```
 
 ---
 
-## Running the Application
+## Running the System
 
-### 1. Start the Backend
+### Start the Backend API
 
-```bash
-cd source/backend
-dotnet restore
-cd api
+```powershell
+cd source/backend/api
 dotnet run
 ```
 
-### 2. Start the Frontend
+### Start the Frontend Dashboard
 
-Open a new terminal window:
+Open a new terminal:
 
-```bash
+```powershell
 cd source/frontend
-npm install
 npm run dev
 ```
 
-> Both servers must be running simultaneously for the application to function correctly.
+---
+
+## Features
+
+- **Seamless Streaming**: High-quality audio playback with persistent player state.
+- **Library Management**: Browse albums, artists, and playlists.
+- **Automatic Migration**: Database schema and seed data are created automatically on first run.
+- **Secure Auth**: JWT-based authentication for user accounts.
+- **Responsive Design**: Modern UI built with Tailwind CSS, optimized for all screens.
 
 ---
 
-## Default Account
+## Accessing the Platform
 
-A default user account is seeded automatically when the application starts for the first time:
-
-| Field | Value |
+| Interface | URL |
 |---|---|
-| Email | `teacher@chillify.com` |
-| Password | `String5@1234.` |
-
-Use this account to explore authentication and core platform features.
-
----
-
-## Accessing the App
-
-Once both servers are running, open your browser and navigate to:
-
-```
-http://localhost:5173
-```
+| **Web Dashboard** | `http://localhost:5173` |
+| **Backend API** | `http://localhost:5088` |
+| **Swagger UI** | `http://localhost:5088/swagger` |
+| **Health Check** | `http://localhost:5088/health` |
 
 ---
 
-## Notes
+## Port Reference
 
-- **PostgreSQL must be running** before starting the backend. Verify the service is active and listening on port `5432`.
-- If you encounter startup errors, re-run `dotnet restore` and `npm install` to ensure all dependencies are resolved.
-- Song data is fetched from the API at runtime. If tracks do not appear immediately, allow a moment for the API to respond — or restart both the frontend and backend if the issue persists.
-- Streaming performance is dependent on your network connection at the time of access.
+| Service | Port |
+|---|---|
+| Frontend (Vite) | `5173` |
+| Backend API (HTTP) | `5088` |
+| Backend API (HTTPS)| `7014` |
+| PostgreSQL | `5432` |
+
+---
+
+## Troubleshooting
+
+| Symptom | Resolution |
+|---|---|
+| **DB Connection Failed** | Ensure PostgreSQL service is running and credentials in `appsettings.json` are correct. |
+| **Missing Dependencies** | Run `npm install` in `frontend` or `dotnet restore` in `backend`. |
+| **Audio won't play** | Check if the API server is running; check browser console for CORS or network errors. |
+| **Default login fails** | Use seeded account: `teacher@chillify.com` / `String5@1234.` |
+
+---
+
+*Chillify — Your music, your way.*
